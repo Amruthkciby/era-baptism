@@ -28,7 +28,7 @@ body.locked{overflow:hidden;height:100svh}
   background:radial-gradient(120% 80% at 50% 0%,#fbeeec 0%,var(--blush) 55%,var(--blush2) 100%);
   transition:opacity 1s ease,visibility 1s ease}
 .gate.gone{opacity:0;visibility:hidden}
-.env{position:relative;width:min(86vw,360px);aspect-ratio:360/252;border-radius:10px;perspective:900px;
+.env{position:relative;margin:0 auto;width:min(86vw,360px);aspect-ratio:360/252;border-radius:10px;perspective:900px;
   box-shadow:0 30px 60px -30px rgba(142,74,90,.55)}
 .env .body{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;display:block}
 .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:1;transform-origin:top;transition:transform .9s ease;
@@ -45,8 +45,7 @@ body.locked{overflow:hidden;height:100svh}
 .seal:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
 @keyframes pulse{50%{box-shadow:0 8px 18px -6px rgba(142,74,90,.7),0 0 0 12px rgba(181,101,118,.12),inset 0 0 0 4px rgba(255,255,255,.18)}}
 .gate-title{margin-bottom:30px;color:var(--rose-deep)}
-.gate-title span{display:block;font-family:var(--caps);font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
-.gate-title strong{display:block;font-family:var(--script);font-weight:400;font-size:clamp(3rem,13vw,4.2rem);line-height:1.05;margin-top:4px}
+.gate-title strong{display:block;font-family:var(--script);font-weight:400;font-size:clamp(2.7rem,11vw,4rem);line-height:1.05;white-space:nowrap}
 .gate-title i{display:flex;align-items:center;justify-content:center;gap:10px;font-style:normal;font-size:.8rem;color:var(--gold);margin-top:6px}
 .gate-title i::before,.gate-title i::after{content:"";width:48px;height:1px;background:currentColor;opacity:.7}
 .gate small{display:block;margin-top:26px;font-family:var(--caps);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-deep)}
@@ -164,7 +163,7 @@ footer small{display:block;margin-top:22px;font-size:.72rem;letter-spacing:.14em
 <!-- Opening envelope -->
 <div class="gate" id="gate">
   <div>
-    <div class="gate-title"><span>Holy</span><strong>Baptism Invitation</strong><i>✝</i></div>
+    <div class="gate-title"><strong>Baptism Invitation</strong><i>✝</i></div>
     <div class="env">
       <svg class="body" viewBox="0 0 360 252" preserveAspectRatio="none" aria-hidden="true">
         <defs>
