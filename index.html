@@ -126,6 +126,8 @@ footer small{display:block;margin-top:22px;font-size:.72rem;letter-spacing:.14em
   text-decoration:none;opacity:.5;transition:opacity .3s}
 .credit:hover{opacity:.9}
 .credit svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6}
+.gate-credit{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  margin:0;color:var(--rose-deep);opacity:.45}
 
 @media (max-width:640px){
   .ticket{grid-template-columns:1fr}
@@ -187,6 +189,9 @@ footer small{display:block;margin-top:22px;font-size:.72rem;letter-spacing:.14em
     <p>You are invited</p>
     <small>Tap the seal to open</small>
   </div>
+  <a class="credit gate-credit" href="https://www.instagram.com/sibys_picturesque/" target="_blank" rel="noopener" aria-label="sibys_picturesque on Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>sibys_picturesque
+  </a>
 </div>
 
 <!-- Hero -->
