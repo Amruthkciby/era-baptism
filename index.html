@@ -28,12 +28,14 @@ body.locked{overflow:hidden;height:100svh}
   background:radial-gradient(120% 80% at 50% 0%,#fbeeec 0%,var(--blush) 55%,var(--blush2) 100%);
   transition:opacity 1s ease,visibility 1s ease}
 .gate.gone{opacity:0;visibility:hidden}
-.env{position:relative;width:min(86vw,360px);aspect-ratio:3/2.1;background:var(--ivory);border-radius:10px;
-  box-shadow:0 30px 60px -30px rgba(142,74,90,.55),inset 0 0 0 1px rgba(200,161,101,.35)}
-.env::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:#fdf3f1;
-  clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;transform-origin:top;transition:transform .9s ease;
-  box-shadow:inset 0 -1px 0 rgba(200,161,101,.4)}
-.gate.open .env::before{transform:rotateX(180deg)}
+.env{position:relative;width:min(86vw,360px);aspect-ratio:360/252;border-radius:10px;perspective:900px;
+  box-shadow:0 30px 60px -30px rgba(142,74,90,.55)}
+.env .body{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;display:block}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:1;transform-origin:top;transition:transform .9s ease;
+  filter:drop-shadow(0 5px 5px rgba(142,74,90,.18))}
+.flap svg{display:block;width:100%;height:100%}
+.gate.open .flap{transform:rotateX(180deg)}
+.seal{z-index:2}
 .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;
   border:none;cursor:pointer;display:grid;place-items:center;font-family:var(--script);font-size:3.2rem;color:var(--ivory);
   background:radial-gradient(circle at 35% 30%,#d98a98,var(--rose) 55%,var(--rose-deep));
@@ -139,7 +141,45 @@ footer small{display:block;margin-top:22px;font-size:.72rem;letter-spacing:.14em
 <!-- Opening envelope -->
 <div class="gate" id="gate">
   <div>
-    <div class="env"><button class="seal" id="seal" aria-label="Open the invitation">E</button></div>
+    <div class="env">
+      <svg class="body" viewBox="0 0 360 252" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7f4"/><stop offset="1" stop-color="#f6dfdc"/></linearGradient>
+          <linearGradient id="es" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d6d3"/><stop offset="1" stop-color="#fae8e5"/></linearGradient>
+          <linearGradient id="es2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#f3d6d3"/><stop offset="1" stop-color="#fae8e5"/></linearGradient>
+          <pattern id="ed" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="#c8a165" opacity=".35"/><circle cx="0" cy="0" r=".6" fill="#b56576" opacity=".25"/></pattern>
+          <g id="rose"><circle r="7" fill="#e7a3ae"/><circle cx="-5.5" cy="-3" r="5" fill="#f0bcc4"/><circle cx="5.5" cy="-3" r="5" fill="#f0bcc4"/><circle cy="5" r="5" fill="#eeb2bb"/><circle r="3.2" fill="#c97786"/></g>
+          <g id="posy"><ellipse cx="-12" cy="8" rx="3" ry="8" transform="rotate(-50 -12 8)" fill="#b7c6a7"/><ellipse cx="12" cy="-12" rx="3" ry="8" transform="rotate(40 12 -12)" fill="#b7c6a7"/><ellipse cx="22" cy="2" rx="2.5" ry="7" transform="rotate(75 22 2)" fill="#9bae8c"/><use href="#rose"/><use href="#rose" transform="translate(15 7) scale(.65)"/><circle cx="-9" cy="-9" r="2" fill="#e9d5a7"/><circle cx="4" cy="-14" r="1.6" fill="#e9d5a7"/></g>
+        </defs>
+        <rect width="360" height="252" fill="url(#eb)"/>
+        <rect width="360" height="252" fill="url(#ed)"/>
+        <path d="M0 0 L176 140 L0 252Z" fill="url(#es)"/>
+        <path d="M360 0 L184 140 L360 252Z" fill="url(#es2)"/>
+        <path d="M0 252 L180 118 L360 252Z" fill="#fcefec"/>
+        <path d="M0 252 L180 118 L360 252Z" fill="url(#ed)"/>
+        <path d="M0 252 L180 118 L360 252" fill="none" stroke="#c8a165" stroke-width="1" opacity=".75"/>
+        <path d="M18 246 L180 128 L342 246" fill="none" stroke="#c8a165" stroke-width="1.6" stroke-dasharray="0 6" stroke-linecap="round"/>
+        <rect x="6" y="6" width="348" height="240" rx="6" fill="none" stroke="#c8a165" stroke-width=".8" opacity=".5"/>
+        <use href="#posy" transform="translate(30 224)"/>
+        <use href="#posy" transform="translate(330 224) scale(-1 1)"/>
+        <text x="180" y="234" text-anchor="middle" font-family="Allura, cursive" font-size="19" fill="#a8707c">Era Anna Shinu</text>
+      </svg>
+      <div class="flap">
+        <svg viewBox="0 0 360 156" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3f0"/><stop offset="1" stop-color="#f2d3d0"/></linearGradient>
+            <pattern id="fd" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="#c8a165" opacity=".35"/></pattern>
+          </defs>
+          <path d="M0 0 H360 L180 156Z" fill="url(#fl)"/>
+          <path d="M0 0 H360 L180 156Z" fill="url(#fd)"/>
+          <path d="M0 0 L180 156 L360 0" fill="none" stroke="#c8a165" stroke-width="1.2"/>
+          <path d="M18 6 L180 140 L342 6" fill="none" stroke="#c8a165" stroke-width="1.6" stroke-dasharray="0 6" stroke-linecap="round"/>
+          <path d="M120 20 Q180 50 240 20" fill="none" stroke="#c8a165" stroke-width=".8" opacity=".6"/>
+          <text x="180" y="40" text-anchor="middle" font-family="Marcellus, serif" font-size="9" letter-spacing="4" fill="#b08a55">✝</text>
+        </svg>
+      </div>
+      <button class="seal" id="seal" aria-label="Open the invitation">E</button>
+    </div>
     <p>You are invited</p>
     <small>Tap the seal to open</small>
   </div>
